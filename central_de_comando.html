@@ -13685,115 +13685,105 @@ input.briefing-input-field:focus,
         </div>
     </div>
 
-    <div id="modal-novo-projeto" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(5, 7, 12, 0.88); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); z-index: 100000; align-items: center; justify-content: center; padding: 20px;">
-        <div style="background: linear-gradient(155deg, rgba(16, 21, 34, 0.96) 0%, rgba(9, 12, 19, 0.98) 100%); border: 1px solid rgba(0, 210, 255, 0.25); border-radius: 28px; max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 35px 80px -20px rgba(0,0,0,0.9), 0 0 50px rgba(0, 210, 255, 0.12); padding: 36px 40px; position: relative;">
+    <div id="modal-novo-projeto" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(8, 24, 41, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 100000; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #FFFFFF; border: 1.5px solid #6E8BA6; border-radius: 22px; max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 28px 70px rgba(8, 24, 41, 0.45); padding: 28px 32px; position: relative;">
             
-            <!-- Header do Modal -->
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 26px; border-bottom: 1px solid #B8CBE0; padding-bottom: 18px;">
+            <!-- Header do Modal (Limpo e Direto) -->
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; border-bottom: 1.5px solid #DCE6F0; padding-bottom: 14px;">
                 <div>
-                    <span style="display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.35); border-radius: 999px; font-size: 11px; font-weight: 800; color: #0098B8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">
-                        <i class="fas fa-compass"></i> Briefing & Estratégia da Solução
+                    <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; background: #E6F6F9; border: 1px solid #B6E6F0; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #007691; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">
+                        <i class="fas fa-bolt"></i> Cadastro Rápido
                     </span>
-                    <h2 style="font-size: 24px; font-weight: 800; color: #111315; margin: 0;">Nova Demanda Comercial</h2>
+                    <h2 style="font-family: var(--font-headline); font-size: 22px; font-weight: 800; color: #081829; margin: 0;">Novo Projeto / Demanda</h2>
+                    <p style="font-size: 13px; color: #5F666D; margin: 4px 0 0 0;">Preencha o essencial em uma única tela. O restante pode ser ajustado depois.</p>
                 </div>
-                <button onclick="fecharModalNovoProjeto()" class="btn-close-modal">
+                <button type="button" onclick="fecharModalNovoProjeto()" class="btn-close-modal" title="Fechar">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <!-- Wizard Step 1: Escolha do Serviço Especializado -->
-            <div id="briefing-step-1">
-                <p style="font-size: 14px; color: #4A5056; margin-bottom: 18px; line-height: 1.5;">
-                    Selecione a especialidade técnica contratada para iniciar o diagnóstico com a equipe:
-                </p>
+            <!-- Formulário Único e Prático -->
+            <form id="form-modal-novo-projeto" onsubmit="concluirBriefingEstrategico(event)" style="display: flex; flex-direction: column; gap: 16px;">
+                <!-- 1. Nome do Cliente -->
+                <div>
+                    <label for="briefing-cliente" style="display: block; font-size: 13px; font-weight: 700; color: #081829; margin-bottom: 6px;">
+                        1. Nome do Cliente ou Empresa <span style="color: #B91C1C;">*</span>
+                    </label>
+                    <input type="text" id="briefing-cliente" required placeholder="Ex: Clínica OdontoVida, AutoPeças Progresso..." style="width: 100%; padding: 12px 14px; background: #EDF3F8; border: 1.5px solid #869FB8; border-radius: 10px; color: #081829; font-size: 14px; font-weight: 600;">
+                </div>
 
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 24px;" id="briefing-service-cards">
-                    <div class="briefing-service-card active" onclick="selecionarServicoBriefing('SITES_LANDING_PAGES', this)" style="border-radius: 18px; padding: 18px; background: rgba(0, 210, 255, 0.1); border: 1.5px solid #00D2FF; cursor: pointer; transition: all 0.2s ease;">
-                        <i class="fas fa-globe" style="font-size: 20px; color: #0098B8; margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 700; color: #111315;">Sites & Landing Pages</h4>
-                        <p style="margin: 0; font-size: 12px; color: #5F666D;">Páginas de alta conversão, engenharia web e velocidade extrema.</p>
-                    </div>
-
-                    <div class="briefing-service-card" onclick="selecionarServicoBriefing('BRANDING_IDENTIDADE', this)" style="border-radius: 18px; padding: 18px; background: #DCE6F0; border: 1.5px solid #869FB8; cursor: pointer; transition: all 0.2s ease;">
-                        <i class="fas fa-palette" style="font-size: 20px; color: #B45309; margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 700; color: #111315;">Branding & Design</h4>
-                        <p style="margin: 0; font-size: 12px; color: #5F666D;">Identidade visual, posicionamento de autoridade e direção de arte.</p>
-                    </div>
-
-                    <div class="briefing-service-card" onclick="selecionarServicoBriefing('TRAFEGO_PERFORMANCE', this)" style="border-radius: 18px; padding: 18px; background: #DCE6F0; border: 1.5px solid #869FB8; cursor: pointer; transition: all 0.2s ease;">
-                        <i class="fas fa-chart-line" style="font-size: 20px; color: #0098B8; margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 700; color: #111315;">Marketing & Tráfego Pago</h4>
-                        <p style="margin: 0; font-size: 12px; color: #5F666D;">Campanhas no Meta & Google Ads, captação de leads qualificados.</p>
-                    </div>
-
-                    <div class="briefing-service-card" onclick="selecionarServicoBriefing('VENDAS_WHATSAPP', this)" style="border-radius: 18px; padding: 18px; background: #DCE6F0; border: 1.5px solid #869FB8; cursor: pointer; transition: all 0.2s ease;">
-                        <i class="fas fa-comments" style="font-size: 20px; color: #4A5056; margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 700; color: #111315;">Vendas & WhatsApp</h4>
-                        <p style="margin: 0; font-size: 12px; color: #5F666D;">Scripts comerciais, atendimento ágil e fechamento de clientes.</p>
-                    </div>
-
-                    <div class="briefing-service-card" onclick="selecionarServicoBriefing('AUTOMACOES_INTEGRACOES', this)" style="border-radius: 18px; padding: 18px; background: #DCE6F0; border: 1.5px solid #869FB8; cursor: pointer; transition: all 0.2s ease;">
-                        <i class="fas fa-network-wired" style="font-size: 20px; color: #F97316; margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 700; color: #111315;">Automações & Integrações</h4>
-                        <p style="margin: 0; font-size: 12px; color: #5F666D;">Fluxos n8n, automação de funil comercial e integração de sistemas.</p>
-                    </div>
-
-                    <div class="briefing-service-card" onclick="selecionarServicoBriefing('INTELIGENCIA_GROWTH', this)" style="border-radius: 18px; padding: 18px; background: #DCE6F0; border: 1.5px solid #869FB8; cursor: pointer; transition: all 0.2s ease;">
-                        <i class="fas fa-brain" style="font-size: 20px; color: #007691; margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin: 0 0 4px 0; font-size: 14.5px; font-weight: 700; color: #111315;">Inteligência Comercial 7D</h4>
-                        <p style="margin: 0; font-size: 12px; color: #5F666D;">Diagnóstico profundo, benchmarking concorrencial e telemetria de vendas.</p>
+                <!-- 2. Tipo de Serviço (Chips Compactos em 1 clique) -->
+                <div>
+                    <label style="display: block; font-size: 13px; font-weight: 700; color: #081829; margin-bottom: 8px;">
+                        2. Serviço Principal <span style="font-weight: 500; color: #5F666D; font-size: 12px;">(clique para escolher)</span>
+                    </label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px;" id="briefing-service-cards">
+                        <div class="briefing-service-card active" onclick="selecionarServicoBriefing('SITES_LANDING_PAGES', this)" style="border-radius: 10px; padding: 10px 12px; background: #E6F6F9; border: 1.5px solid #0098B8; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease;">
+                            <i class="fas fa-globe" style="font-size: 14px; color: #0098B8;"></i>
+                            <span style="font-size: 12.5px; font-weight: 700; color: #081829;">Sites & Landing Pages</span>
+                        </div>
+                        <div class="briefing-service-card" onclick="selecionarServicoBriefing('BRANDING_IDENTIDADE', this)" style="border-radius: 10px; padding: 10px 12px; background: #EDF3F8; border: 1.5px solid #B8CBE0; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease;">
+                            <i class="fas fa-palette" style="font-size: 14px; color: #B45309;"></i>
+                            <span style="font-size: 12.5px; font-weight: 700; color: #081829;">Branding & Design</span>
+                        </div>
+                        <div class="briefing-service-card" onclick="selecionarServicoBriefing('TRAFEGO_PERFORMANCE', this)" style="border-radius: 10px; padding: 10px 12px; background: #EDF3F8; border: 1.5px solid #B8CBE0; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease;">
+                            <i class="fas fa-chart-line" style="font-size: 14px; color: #007691;"></i>
+                            <span style="font-size: 12.5px; font-weight: 700; color: #081829;">Tráfego Pago</span>
+                        </div>
+                        <div class="briefing-service-card" onclick="selecionarServicoBriefing('VENDAS_WHATSAPP', this)" style="border-radius: 10px; padding: 10px 12px; background: #EDF3F8; border: 1.5px solid #B8CBE0; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease;">
+                            <i class="fas fa-comments" style="font-size: 14px; color: #0D7A52;"></i>
+                            <span style="font-size: 12.5px; font-weight: 700; color: #081829;">Vendas & WhatsApp</span>
+                        </div>
+                        <div class="briefing-service-card" onclick="selecionarServicoBriefing('AUTOMACOES_INTEGRACOES', this)" style="border-radius: 10px; padding: 10px 12px; background: #EDF3F8; border: 1.5px solid #B8CBE0; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease;">
+                            <i class="fas fa-network-wired" style="font-size: 14px; color: #C2410C;"></i>
+                            <span style="font-size: 12.5px; font-weight: 700; color: #081829;">Automações & n8n</span>
+                        </div>
+                        <div class="briefing-service-card" onclick="selecionarServicoBriefing('INTELIGENCIA_GROWTH', this)" style="border-radius: 10px; padding: 10px 12px; background: #EDF3F8; border: 1.5px solid #B8CBE0; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease;">
+                            <i class="fas fa-brain" style="font-size: 14px; color: #122B47;"></i>
+                            <span style="font-size: 12.5px; font-weight: 700; color: #081829;">Inteligência 7D</span>
+                        </div>
                     </div>
                 </div>
 
-                <div style="display: flex; justify-content: flex-end;">
-                    <button onclick="avancarParaPerguntasBriefing()" style="background: linear-gradient(135deg, #00D2FF 0%, #0284C7 100%); color: #04101E; border: none; border-radius: 14px; padding: 12px 24px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                        <span>Continuar para Perguntas Guiadas</span>
-                        <i class="fas fa-arrow-right"></i>
+                <!-- 3. O que o cliente precisa -->
+                <div>
+                    <label for="briefing-dor" style="display: block; font-size: 13px; font-weight: 700; color: #081829; margin-bottom: 6px;">
+                        3. O que o cliente precisa? <span style="color: #B91C1C;">*</span>
+                    </label>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+                        <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1px solid #869FB8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #122B47;">+ Aumentar Vendas</span>
+                        <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1px solid #869FB8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #122B47;">+ Modernizar Imagem</span>
+                        <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1px solid #869FB8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #122B47;">+ Gerar Mais Leads</span>
+                        <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1px solid #869FB8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #122B47;">+ Automatizar WhatsApp</span>
+                    </div>
+                    <textarea id="briefing-dor" rows="2" required placeholder="Descreva em 1 ou 2 linhas o objetivo principal..." style="width: 100%; padding: 11px 14px; background: #EDF3F8; border: 1.5px solid #869FB8; border-radius: 10px; color: #081829; font-size: 13.5px;"></textarea>
+                </div>
+
+                <!-- 4. Detalhes Opcionais (em 2 colunas compactas, não obrigatórios) -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+                    <div>
+                        <label for="briefing-nicho" style="display: block; font-size: 12px; font-weight: 700; color: #4A5056; margin-bottom: 5px;">Ramo / Nicho <span style="font-weight: 500;">(opcional)</span></label>
+                        <input type="text" id="briefing-nicho" placeholder="Ex: Saúde, Varejo, Serviços..." style="width: 100%; padding: 10px 12px; background: #EDF3F8; border: 1.5px solid #B8CBE0; border-radius: 10px; color: #081829; font-size: 13px;">
+                    </div>
+                    <div>
+                        <label for="briefing-publico" style="display: block; font-size: 12px; font-weight: 700; color: #4A5056; margin-bottom: 5px;">Público-Alvo <span style="font-weight: 500;">(opcional)</span></label>
+                        <input type="text" id="briefing-publico" placeholder="Ex: Empresários, Mulheres 25-45..." style="width: 100%; padding: 10px 12px; background: #EDF3F8; border: 1.5px solid #B8CBE0; border-radius: 10px; color: #081829; font-size: 13px;">
+                    </div>
+                </div>
+
+                <div id="modal-novo-projeto-erro" style="display: none; padding: 10px 14px; background: #FEE2E2; border: 1px solid #F87171; border-radius: 10px; color: #B91C1C; font-size: 12.5px; font-weight: 600;"></div>
+
+                <!-- Barra de Ação -->
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1.5px solid #DCE6F0; flex-wrap: wrap;">
+                    <button type="button" onclick="fecharModalNovoProjeto()" style="background: #DCE6F0; border: 1.5px solid #869FB8; color: #122B47; border-radius: 10px; padding: 11px 18px; font-size: 13px; font-weight: 700; cursor: pointer;">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="btn-submit-novo-projeto" style="background: #0098B8; color: #FFFFFF; border: none; border-radius: 10px; padding: 12px 24px; font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0, 152, 184, 0.3);">
+                        <i class="fas fa-plus-circle"></i> Criar Projeto Agora
                     </button>
                 </div>
-            </div>
-
-            <!-- Wizard Step 2: Perguntas Introdutórias & Direção Básica -->
-            <div id="briefing-step-2" style="display: none;">
-                <form id="form-modal-novo-projeto" onsubmit="concluirBriefingEstrategico(event)" style="display: flex; flex-direction: column; gap: 16px;">
-                    <div>
-                        <label style="display: block; font-size: 12.5px; font-weight: 700; color: #111315; margin-bottom: 6px;">1. Nome da Empresa ou Cliente:</label>
-                        <input type="text" id="briefing-cliente" class="input-dark-field" required placeholder="Ex: AutoPeças Progresso, Bella Moda Feminina..." style="width: 100%; padding: 12px 14px; background: #FFFFFF; border: 1.5px solid #6E8BA6; border-radius: 12px; color: #111315;">
-                    </div>
-
-                    <div>
-                        <label style="display: block; font-size: 12.5px; font-weight: 700; color: #111315; margin-bottom: 6px;">2. Nicho / Ramo de Atuação:</label>
-                        <input type="text" id="briefing-nicho" class="input-dark-field" required placeholder="Ex: Varejo automotivo, E-commerce de moda, Clínica médica..." style="width: 100%; padding: 12px 14px; background: #FFFFFF; border: 1.5px solid #6E8BA6; border-radius: 12px; color: #111315;">
-                    </div>
-
-                    <div>
-                        <label style="display: block; font-size: 12.5px; font-weight: 700; color: #111315; margin-bottom: 6px;">3. Qual é o Objetivo Principal ou Dor que motivou a contratação?</label>
-                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-                            <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1.5px solid #6E8BA6; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; color: #4A5056;">Aumentar Vendas</span>
-                            <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1.5px solid #6E8BA6; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; color: #4A5056;">Modernizar Imagem</span>
-                            <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1.5px solid #6E8BA6; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; color: #4A5056;">Gerar Mais Leads</span>
-                            <span onclick="preencherDorBriefing(this)" style="cursor: pointer; background: #DCE6F0; border: 1.5px solid #6E8BA6; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; color: #4A5056;">Automatizar Atendimento</span>
-                        </div>
-                        <textarea id="briefing-dor" class="input-dark-field" rows="2" required placeholder="Descreva brevemente a necessidade..." style="width: 100%; padding: 12px 14px; background: #FFFFFF; border: 1.5px solid #6E8BA6; border-radius: 12px; color: #111315;"></textarea>
-                    </div>
-
-                    <div>
-                        <label style="display: block; font-size: 12.5px; font-weight: 700; color: #111315; margin-bottom: 6px;">4. Público-Alvo ou Perfil do Cliente:</label>
-                        <input type="text" id="briefing-publico" class="input-dark-field" placeholder="Ex: Donos de carros nacionais, Mulheres de 25 a 45 anos..." style="width: 100%; padding: 12px 14px; background: #FFFFFF; border: 1.5px solid #6E8BA6; border-radius: 12px; color: #111315;">
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                        <button type="button" onclick="voltarParaEtapa1Briefing()" style="background: none; border: 1.5px solid #6E8BA6; color: #4A5056; border-radius: 12px; padding: 10px 18px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
-                            <i class="fas fa-arrow-left"></i> Voltar
-                        </button>
-
-                        <button type="submit" id="btn-submit-novo-projeto" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #03140D; border: none; border-radius: 14px; padding: 12px 24px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);">
-                            <i class="fas fa-check"></i> Gerar Estratégia da Solução
-                        </button>
-                    </div>
-                    <div id="modal-novo-projeto-erro" style="display: none; padding: 10px 14px; background: #FEE2E2; border: 1px solid #F87171; border-radius: 10px; color: #B91C1C; font-size: 12.5px; font-weight: 600;"></div>
-                </form>
-            </div>
+            </form>
         </div>
     </div>
 
@@ -16188,8 +16178,14 @@ window.addEventListener('DOMContentLoaded', () => {
     let dadosProjetoAtivo = null;
 
     function abrirModalNovoProjeto() {
+        const erroEl = document.getElementById('modal-novo-projeto-erro');
+        if (erroEl) erroEl.style.display = 'none';
         const m = document.getElementById('modal-novo-projeto');
-        if (m) m.style.display = 'flex';
+        if (m) {
+            m.style.display = 'flex';
+            const inpCli = document.getElementById('briefing-cliente');
+            if (inpCli) setTimeout(() => inpCli.focus(), 60);
+        }
     }
 
     function fecharModalNovoProjeto() {
@@ -18777,14 +18773,16 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
         const hostEl = document.getElementById('terminal-host-init');
         if (hostEl) {
             hostEl.textContent = 'Central de Comando operacional inicializada em ' + (window.location.host || 'vide-homologacao-backend.onrender.com') + '.';
         }
-        const autenticado = verificarAutenticacaoCockpit();
-        if (autenticado) {
-            adicionarLogTerminal('SEGURANÇA', 'Sessão JWT ativa da Diretoria identificada no navegador.');
+        const temToken = verificarAutenticacaoCockpit();
+        if (temToken) {
+            const sessaoValida = await validarSessaoNoServidor();
+            if (!sessaoValida) return;
+            adicionarLogTerminal('SEGURANÇA', 'Sessão JWT ativa da Diretoria validada no servidor.');
             carregarTelemetriaReal();
             carregarEmpresasMotor();
             carregarProjetosSelect();
@@ -18794,6 +18792,49 @@ window.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     // CONTROLE DE ACESSO PRIVADO DA CENTRAL DE COMANDO (ZERO TRUST)
     // =========================================================================
+    function tratarSessaoExpirada(mensagemAmigavel) {
+        sessionStorage.removeItem('vide_jwt');
+        sessionStorage.removeItem('vide_usuario');
+        localStorage.removeItem('token_auth_cockpit');
+        localStorage.removeItem('vide_jwt');
+        localStorage.removeItem('vide_usuario');
+        const lock = document.getElementById('lockscreen-privado');
+        const erroEl = document.getElementById('lockscreen-erro');
+        if (erroEl && mensagemAmigavel) {
+            erroEl.textContent = mensagemAmigavel;
+            erroEl.style.display = 'block';
+        }
+        if (lock) {
+            lock.style.zIndex = '100020';
+            lock.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            const usrInput = document.getElementById('lockscreen-usuario');
+            if (usrInput && !usrInput.value) usrInput.value = 'douglas';
+            const pwdInput = document.getElementById('lockscreen-senha');
+            if (pwdInput) {
+                pwdInput.value = '';
+                setTimeout(() => pwdInput.focus(), 60);
+            }
+        }
+    }
+
+    async function validarSessaoNoServidor() {
+        const token = sessionStorage.getItem('vide_jwt') || localStorage.getItem('token_auth_cockpit') || localStorage.getItem('vide_jwt');
+        if (!token) return false;
+        try {
+            const res = await fetch('/api/auth/sessao', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            if (res.status === 401 || res.status === 403) {
+                tratarSessaoExpirada('Sua sessão anterior expirou por segurança. Digite sua senha para continuar.');
+                return false;
+            }
+            return res.ok;
+        } catch (_) {
+            return true;
+        }
+    }
+
     function atualizarChipUsuarioLogado() {
         try {
             const raw = sessionStorage.getItem('vide_usuario') || localStorage.getItem('vide_usuario');
@@ -18814,6 +18855,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const lock = document.getElementById('lockscreen-privado');
         if (!token) {
             if (lock) {
+                lock.style.zIndex = '100020';
                 lock.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
             }
@@ -18915,35 +18957,43 @@ let servicoBriefingSelecionado = 'SITES_LANDING_PAGES';
 function selecionarServicoBriefing(servico, el) {
     servicoBriefingSelecionado = servico;
     document.querySelectorAll('.briefing-service-card').forEach(c => {
-        c.style.background = '#DCE6F0'; c.style.border = '1.5px solid #869FB8';
+        c.classList.remove('active');
+        c.style.background = '#EDF3F8';
+        c.style.border = '1.5px solid #B8CBE0';
     });
     if (el) {
-        el.style.background = 'rgba(0, 210, 255, 0.12)';
-        el.style.border = '1.5px solid #00D2FF';
+        el.classList.add('active');
+        el.style.background = '#E6F6F9';
+        el.style.border = '1.5px solid #0098B8';
     }
 }
 
 function avancarParaPerguntasBriefing() {
-    document.getElementById('briefing-step-1').style.display = 'none';
-    document.getElementById('briefing-step-2').style.display = 'block';
+    const s1 = document.getElementById('briefing-step-1');
+    const s2 = document.getElementById('briefing-step-2');
+    if (s1) s1.style.display = 'none';
+    if (s2) s2.style.display = 'block';
 }
 
 function voltarParaEtapa1Briefing() {
-    document.getElementById('briefing-step-2').style.display = 'none';
-    document.getElementById('briefing-step-1').style.display = 'block';
+    const s1 = document.getElementById('briefing-step-1');
+    const s2 = document.getElementById('briefing-step-2');
+    if (s2) s2.style.display = 'none';
+    if (s1) s1.style.display = 'block';
 }
 
 function preencherDorBriefing(el) {
     const textarea = document.getElementById('briefing-dor');
     if (textarea) {
-        textarea.value = (textarea.value ? textarea.value + ' • ' : '') + el.textContent.trim();
+        const limpo = el.textContent.replace(/^\+\s*/, '').trim();
+        textarea.value = (textarea.value ? textarea.value + ' • ' : '') + limpo;
     }
 }
 
 async function concluirBriefingEstrategico(event) {
     if (event && event.preventDefault) event.preventDefault();
     const cliente = (document.getElementById('briefing-cliente')?.value || '').trim();
-    const nicho = (document.getElementById('briefing-nicho')?.value || '').trim();
+    const nicho = (document.getElementById('briefing-nicho')?.value || '').trim() || 'A definir no briefing';
     const dor = (document.getElementById('briefing-dor')?.value || '').trim();
     const publico = (document.getElementById('briefing-publico')?.value || '').trim();
     const erroEl = document.getElementById('modal-novo-projeto-erro');
@@ -18951,20 +19001,17 @@ async function concluirBriefingEstrategico(event) {
 
     if (erroEl) erroEl.style.display = 'none';
 
-    if (!cliente || !nicho || !dor) {
+    if (!cliente || !dor) {
         if (erroEl) {
-            erroEl.textContent = 'Preencha o nome do cliente, o nicho e o objetivo principal da contratação.';
+            erroEl.textContent = 'Informe o nome do cliente e o que ele precisa.';
             erroEl.style.display = 'block';
         }
         return;
     }
 
-    const token = sessionStorage.getItem('vide_jwt') || localStorage.getItem('token_auth_cockpit');
+    const token = sessionStorage.getItem('vide_jwt') || localStorage.getItem('token_auth_cockpit') || localStorage.getItem('vide_jwt');
     if (!token) {
-        if (erroEl) {
-            erroEl.textContent = 'Sessão expirada. Faça login novamente para registrar uma nova demanda.';
-            erroEl.style.display = 'block';
-        }
+        tratarSessaoExpirada('Entre com seu usuário e senha para criar o projeto. Seus dados digitados continuam salvos na tela.');
         return;
     }
 
@@ -18977,11 +19024,11 @@ async function concluirBriefingEstrategico(event) {
         'INTELIGENCIA_GROWTH': 'INTELIGENCIA_OTIMIZACAO'
     };
     const frenteMapeada = mapaFrenteCatalogo[servicoBriefingSelecionado] || 'PRESENCA_COMERCIAL';
-    const solicitacaoConsolidada = `[${servicoBriefingSelecionado}] ${dor} (Nicho: ${nicho}${publico ? ' | Público: ' + publico : ''})`;
+    const solicitacaoConsolidada = `[${servicoBriefingSelecionado}] ${dor}` + (nicho !== 'A definir no briefing' ? ` (Nicho: ${nicho})` : '') + (publico ? ` | Público: ${publico}` : '');
 
     if (btnSubmit) {
         btnSubmit.disabled = true;
-        btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registrando no PostgreSQL...';
+        btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Criando projeto...';
     }
 
     try {
@@ -18997,20 +19044,25 @@ async function concluirBriefingEstrategico(event) {
                 empresaContratante: cliente,
                 cliente,
                 solicitacao: solicitacaoConsolidada,
-                briefing: `Nicho: ${nicho}\nDor Principal: ${dor}\nPúblico-Alvo: ${publico || 'Não especificado'}`,
+                briefing: `Nicho: ${nicho}\nObjetivo: ${dor}\nPúblico-Alvo: ${publico || 'Não especificado'}`,
                 frentesComerciais: [frenteMapeada],
                 servicoContratado: servicoBriefingSelecionado
             })
         });
 
+        if (res.status === 401 || res.status === 403) {
+            tratarSessaoExpirada('Sua sessão expirou por segurança. Faça login novamente e clique em "Criar Projeto Agora" — o que você digitou foi mantido.');
+            return;
+        }
+
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.sucesso || !data.id_projeto) {
-            throw new Error(data.erro || ('Falha ao registrar demanda (HTTP ' + res.status + ').'));
+            throw new Error(data.erro || ('Não foi possível criar o projeto (código ' + res.status + ').'));
         }
 
         const novoId = data.id_projeto;
 
-        // Persiste imediatamente as respostas do briefing estratégico no projeto recém-criado
+        // Persiste imediatamente as respostas iniciais no briefing estratégico
         await fetch('/api/projetos/' + encodeURIComponent(novoId) + '/briefing/responder', {
             method: 'POST',
             headers,
@@ -19024,16 +19076,15 @@ async function concluirBriefingEstrategico(event) {
             })
         }).catch(() => {});
 
-        // Limpa campos e volta para step 1
+        // Limpa campos e fecha o modal
         ['briefing-cliente', 'briefing-nicho', 'briefing-dor', 'briefing-publico'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = '';
         });
-        voltarParaEtapa1Briefing();
         fecharModalNovoProjeto();
 
-        adicionarLogTerminal('Gabriel Rocha (Coordenação)', `Nova demanda [${novoId}] criada para ${cliente}. Situação: AGUARDANDO_AUTORIZACAO_COMERCIAL.`);
-        exibirNotificacaoOperacional('Nova Demanda Registrada', `Projeto [${novoId}] (${cliente}) persistido no PostgreSQL em AGUARDANDO_AUTORIZACAO_COMERCIAL.`, 'sucesso');
+        adicionarLogTerminal('Gabriel Rocha (Coordenação)', `Projeto [${novoId}] criado para ${cliente}. Próximo passo: autorização comercial.`);
+        exibirNotificacaoOperacional('Projeto Criado com Sucesso', `${cliente} [${novoId}] salvo! Clique em "Autorizar Início do Projeto" quando quiser liberar a equipe.`, 'sucesso');
 
         projetoAtivoId = novoId;
         window.projetoAtivoId = novoId;
@@ -19042,14 +19093,14 @@ async function concluirBriefingEstrategico(event) {
     } catch(err) {
         console.error('Erro ao registrar nova demanda:', err);
         if (erroEl) {
-            erroEl.textContent = 'Erro ao registrar demanda: ' + err.message;
+            erroEl.textContent = err.message;
             erroEl.style.display = 'block';
         }
-        exibirNotificacaoOperacional('Falha ao Criar Demanda', err.message, 'erro');
+        exibirNotificacaoOperacional('Não foi possível criar o projeto', err.message, 'erro');
     } finally {
         if (btnSubmit) {
             btnSubmit.disabled = false;
-            btnSubmit.innerHTML = '<i class="fas fa-check"></i> Gerar Estratégia da Solução';
+            btnSubmit.innerHTML = '<i class="fas fa-plus-circle"></i> Criar Projeto Agora';
         }
     }
 }

@@ -126,7 +126,7 @@ class ServicoSeguranca {
     /**
      * Gera token JWT assinado com HMAC-SHA256
      */
-    gerarTokenSessao(payload, expiracaoSegundos = 86400) { // 24 horas
+    gerarTokenSessao(payload, expiracaoSegundos = 7 * 86400) { // 7 dias
         const header = { alg: 'HS256', typ: 'JWT' };
         const dados = {
             ...payload,
@@ -146,7 +146,7 @@ class ServicoSeguranca {
     /**
      * Alias para gerarTokenSessao
      */
-    gerarTokenJWT(payload, expiracaoSegundos = 86400) {
+    gerarTokenJWT(payload, expiracaoSegundos = 7 * 86400) {
         return this.gerarTokenSessao(payload, expiracaoSegundos);
     }
 

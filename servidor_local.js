@@ -469,6 +469,17 @@ const servidor = http.createServer(async (req, res) => {
         }
     }
 
+    // 0.0.1 GET /api/auth/sessao — Validação silenciosa da sessão JWT ativa
+    if (urlLimpa === '/api/auth/sessao' && req.method === 'GET') {
+        const auth = seguranca.autenticarRequisicao(req);
+        if (!auth.autenticado) {
+            res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+            return res.end(JSON.stringify({ sucesso: false, autenticado: false, erro: 'Sessão expirada ou inválida.' }));
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        return res.end(JSON.stringify({ sucesso: true, autenticado: true, usuario: auth.usuario }));
+    }
+
     // 0.1 GET /api/status/infraestrutura — Auditoria em Tempo Real de Conexões e Dependências
     if (urlLimpa === '/api/status/infraestrutura' && req.method === 'GET') {
         const diagStorage = storageService.obterDiagnostico();
